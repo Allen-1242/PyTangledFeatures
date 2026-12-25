@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tangledfeatures"
+version = "0.2.0"
+description = "Feature selection in highly correlated spaces"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Allen Sunny" }]
+dependencies = ["joblib", "networkx", "numpy", "pandas", "scikit-learn", "scipy"]
+
+[project.optional-dependencies]
+plot = ["matplotlib"]
+test = ["pytest"]
+
+[project.urls]
+"R package" = "https://github.com/Allen-1242/TangledFeatures"
+
+[tool.setuptools.packages.find]
+where = ["src"]
