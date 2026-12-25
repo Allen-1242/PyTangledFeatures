@@ -37,13 +37,13 @@ result["Final_Variables"]  # x3, and one of x1 and x2
 
 Use a pandas `Categorical` for categorical features, with `ordered=True` if the levels have an order. Text columns are treated as unordered categories, and missing values are replaced with 0.
 
-Many forests are trained when there are many correlated features. Use `fast_calculation=True` for a quicker, rougher result.
+Many forests are trained when there are many correlated features, so this can take several minutes. Use `fast_calculation=True` for a quicker, rougher result.
 
 ## Differences from the R package
 
 `DataCleaning()`, `GeneralCor()` and `TangledFeatures()` have the same main arguments and defaults as in R 0.2.0.
 
-* The Random Forest comes from scikit-learn instead of ranger, so the selected features can differ slightly, as they also do between two runs in R.
+* The Random Forest comes from scikit-learn instead of ranger, so the selected features can differ. On the housing prices data from the R package, the overlap with R was about the same as between two runs in R. With only a few features, the two versions can consistently pick a different variable from the same group, because scikit-learn and ranger grow trees differently when few features are tried at each split.
 * `random_state` makes a result repeatable, and `n_jobs` sets the number of processors.
 * The correlation metrics are `pearson`, `spearman`, `kendall`, `pointbiserial`, `eta` and `cramersV`. The other metrics that R gets from its `correlation` package are not available.
 * The nodes in `Graph_plot` are variables. In R, they are pairs of variables.
